@@ -1,0 +1,70 @@
+:root {
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #667085;
+  --accent: #2563eb;
+  --accent2: #22d3ee;
+  --border: rgba(17,24,39,0.12);
+  --soft: rgba(37,99,235,0.08);
+  --soft2: rgba(34,211,238,0.08);
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: inherit;
+}
+a:hover {
+  color: #1d4ed8;
+}
+
+body {
+  margin: 0;
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.15);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto rgba(37,99,235,0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+    animation-duration: 0.001s;
+  }
+}

@@ -1,0 +1,343 @@
+.app {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 400px at 10% 0%, rgba(37,99,235,0.08), transparent 60%),
+    radial-gradient(800px 300px at 90% 10%, rgba(34,211,238,0.08), transparent 60%);
+  transition: grid-template-columns 0.3s ease;
+}
+
+/* Sidebar styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 24px 20px;
+  background: #ffffff;
+  border-right: 1px solid rgba(17,24,39,0.08);
+  box-shadow: 0 4px 20px rgba(17,24,39,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 40;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Menu toggle button */
+.toggle-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(17,24,39,0.12);
+  background: linear-gradient(135deg, #2563eb, #22d3ee);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-direction: column;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 35px rgba(37,99,235,0.3);
+}
+
+/* Hamburger icon */
+.toggle-btn::before,
+.toggle-btn::after {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background-color: currentColor;
+  transition: all 0.3s ease;
+  position: absolute;
+}
+
+.toggle-btn::before {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 0 currentColor;
+}
+
+.toggle-btn::after {
+  transform: translateY(6px);
+}
+
+/* Hide text on mobile */
+@media (max-width: 1023px) {
+  .toggle-btn {
+    font-size: 0;
+  }
+}
+
+/* Show text on desktop */
+@media (min-width: 1024px) {
+  .toggle-btn {
+    border-radius: 999px;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+  }
+  
+  .toggle-btn::before,
+  .toggle-btn::after {
+    display: none;
+  }
+}
+
+/* Desktop layout */
+@media (min-width: 1024px) {
+  .app {
+    grid-template-columns: 280px 1fr;
+  }
+  
+  .sidebar {
+    position: sticky;
+    transform: translateX(0);
+    box-shadow: none;
+  }
+  
+  .sidebar.hidden {
+    transform: translateX(-100%);
+  }
+  
+  .toggle-btn {
+    left: 300px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #22d3ee);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(17,24,39,0.02);
+  color: inherit;
+  transition: all 0.2s ease;
+}
+.menu-item:hover {
+  background: rgba(17,24,39,0.04);
+  border-color: rgba(17,24,39,0.12);
+}
+.menu-item.active {
+  background: rgba(37,99,235,0.16);
+  border-color: rgba(37,99,235,0.45);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.18);
+}
+
+.submenu {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(148,163,184,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.submenu-group {
+  margin: 4px 0;
+}
+.submenu-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 2px;
+}
+.submenu-items {
+  display: block;
+}
+.submenu-link {
+  width: 100%;
+  text-align: left;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  font-size: 0.9rem;
+  color: #374151;
+}
+.submenu-link:hover {
+  text-decoration: underline;
+}
+.submenu-link.active {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.content {
+  padding: 24px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive padding for larger screens */
+@media (min-width: 768px) {
+  .content {
+    padding: 32px;
+  }
+}
+
+.card {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(17,24,39,0.08);
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(37,99,235,0.15);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 30px rgba(37,99,235,0.12),
+    inset 0 1px 0 rgba(17,24,39,0.06);
+}
+
+/* Typography improvements */
+.content-title {
+  margin: 0 0 16px 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.content-subtitle {
+  margin: 0 0 12px 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.content-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* Chips styling improvements */
+.content-path {
+  margin: 0 0 8px 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Improvements for subsubmenu on mobile */
+@media (max-width: 767px) {
+  /* Ensure menu items are fully clickable */
+  .menu-item,
+  .submenu-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Accessibility features */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 8px;
+  z-index: 100;
+  text-decoration: none;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Improved focus styles for all interactive elements */
+button:focus-visible,
+.skip-link:focus-visible,
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Ensure proper keyboard navigation */
+button,
+a {
+  cursor: pointer;
+}
+
+/* Improve visibility of active/focused elements */
+.menu-item:focus-visible,
+.submenu-item:focus-visible,
+.subsubmenu-item:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid #000;
+  }
+  
+  .menu-item.active,
+  .subsubmenu-item.active,
+  .chip-active {
+    outline: 2px solid #000;
+  }
+}
